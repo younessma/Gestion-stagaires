@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu principal - Gestion des stagiaires</title>
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Gestion des stagiaires</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav" aria-controls="menuNav" aria-expanded="false" aria-label="Afficher le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="lister.html">Lister</a></li>
+          <li class="nav-item"><a class="nav-link" href="ajouter.html">Ajouter</a></li>
+          <li class="nav-item"><a class="nav-link" href="statistiques.html">Statistiques</a></li>
+          <li class="nav-item"><a class="nav-link" href="rechercher.html">Rechercher</a></li>
+          <li class="nav-item"><a class="nav-link" href="details.html">Détails</a></li>
+          <li class="nav-item"><a class="nav-link" href="modifier.html">Modifier</a></li>
+          <li class="nav-item"><a class="nav-link" href="supprimer.html">Supprimer</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main class="container my-4">
+    <h1 class="h3 mb-1">Gestion des stagiaires et des notes</h1>
+    <p class="text-muted mb-4">Choisissez une opération.</p>
+    <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-4">
+          <a class="carte-lien" href="lister.html">
+            <div class="card carte-menu h-100 text-center">
+              <div class="card-body">
+                <div class="icone" aria-hidden="true">📋</div>
+                <h2 class="h5 mt-2">Lister</h2>
+                <p class="text-muted mb-0">Afficher tous les stagiaires avec leur moyenne et l'effectif total.</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <a class="carte-lien" href="ajouter.html">
+            <div class="card carte-menu h-100 text-center">
+              <div class="card-body">
+                <div class="icone" aria-hidden="true">➕</div>
+                <h2 class="h5 mt-2">Ajouter</h2>
+                <p class="text-muted mb-0">Saisir et enregistrer un nouveau stagiaire avec ses notes.</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <a class="carte-lien" href="statistiques.html">
+            <div class="card carte-menu h-100 text-center">
+              <div class="card-body">
+                <div class="icone" aria-hidden="true">📊</div>
+                <h2 class="h5 mt-2">Statistiques</h2>
+                <p class="text-muted mb-0">Moyenne générale, meilleure et plus faible moyenne, admis, taux de réussite.</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <a class="carte-lien" href="rechercher.html">
+            <div class="card carte-menu h-100 text-center">
+              <div class="card-body">
+                <div class="icone" aria-hidden="true">🔎</div>
+                <h2 class="h5 mt-2">Rechercher</h2>
+                <p class="text-muted mb-0">Retrouver un stagiaire par code, nom ou prénom.</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <a class="carte-lien" href="details.html">
+            <div class="card carte-menu h-100 text-center">
+              <div class="card-body">
+                <div class="icone" aria-hidden="true">👤</div>
+                <h2 class="h5 mt-2">Détails</h2>
+                <p class="text-muted mb-0">Fiche complète : notes, moyenne, décision, mention, min et max.</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <a class="carte-lien" href="modifier.html">
+            <div class="card carte-menu h-100 text-center">
+              <div class="card-body">
+                <div class="icone" aria-hidden="true">✏️</div>
+                <h2 class="h5 mt-2">Modifier</h2>
+                <p class="text-muted mb-0">Modifier le nom, le prénom ou les notes d'un stagiaire.</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <a class="carte-lien" href="supprimer.html">
+            <div class="card carte-menu h-100 text-center">
+              <div class="card-body">
+                <div class="icone" aria-hidden="true">🗑️</div>
+                <h2 class="h5 mt-2">Supprimer</h2>
+                <p class="text-muted mb-0">Supprimer un stagiaire après confirmation.</p>
+              </div>
+            </div>
+          </a>
+        </div>
+    </div>
+  </main>
+  <footer class="text-center text-muted py-3">Projet JavaScript n° 001 : Gestion des stagiaires et des notes</footer>
+  <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

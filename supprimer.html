@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supprimer un stagiaire - Gestion des stagiaires</title>
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Gestion des stagiaires</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav" aria-controls="menuNav" aria-expanded="false" aria-label="Afficher le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="lister.html">Lister</a></li>
+          <li class="nav-item"><a class="nav-link" href="ajouter.html">Ajouter</a></li>
+          <li class="nav-item"><a class="nav-link" href="statistiques.html">Statistiques</a></li>
+          <li class="nav-item"><a class="nav-link" href="rechercher.html">Rechercher</a></li>
+          <li class="nav-item"><a class="nav-link" href="details.html">Détails</a></li>
+          <li class="nav-item"><a class="nav-link" href="modifier.html">Modifier</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="supprimer.html">Supprimer</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main class="container my-4">
+    <h1 class="h3 mb-3">Supprimer un stagiaire</h1>
+    <div id="messages"></div>
+    <div id="resultat"></div>
+    <div class="mt-4 d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-primary" href="supprimer.html">Supprimer un autre stagiaire</a>
+      <a class="btn btn-primary" href="index.html">Retour au menu</a>
+    </div>
+  </main>
+  <footer class="text-center text-muted py-3">Projet JavaScript n° 001 : Gestion des stagiaires et des notes</footer>
+  <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/supprimer.js"></script>
+</body>
+</html>

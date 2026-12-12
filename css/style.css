@@ -1,0 +1,42 @@
+/* style.css : personnalisation de la présentation (en plus de Bootstrap 5) */
+:root {
+  --couleur-principale: #1f4e9c;
+  --couleur-fond: #f3f6fb;
+}
+
+body {
+  background-color: var(--couleur-fond);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+.navbar { background-color: var(--couleur-principale); }
+.navbar .nav-link.active { font-weight: 600; text-decoration: underline; }
+
+h1 { color: var(--couleur-principale); }
+
+.carte-menu, .carte-stat {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.carte-menu:hover, .carte-stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+.carte-menu .icone { font-size: 2.2rem; }
+
+a.carte-lien { text-decoration: none; color: inherit; }
+
+.table thead th {
+  background-color: var(--couleur-principale);
+  color: #fff;
+  white-space: nowrap;
+}
+.fiche th { width: 40%; background-color: #e9eef7; }
+
+footer { font-size: 0.85rem; }
