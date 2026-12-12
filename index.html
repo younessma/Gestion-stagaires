@@ -8,14 +8,22 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark">
+  <nav class="navbar navbar-expand-lg navbar-light navbar-saas">
     <div class="container">
-      <a class="navbar-brand" href="index.html">Gestion des stagiaires</a>
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </span>
+        <span>Gestion des stagiaires</span>
+      </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav" aria-controls="menuNav" aria-expanded="false" aria-label="Afficher le menu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="menuNav">
-        <ul class="navbar-nav ms-auto">
+        <ul class="navbar-nav ms-auto gap-lg-1 mt-2 mt-lg-0">
           <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Accueil</a></li>
           <li class="nav-item"><a class="nav-link" href="lister.html">Lister</a></li>
           <li class="nav-item"><a class="nav-link" href="ajouter.html">Ajouter</a></li>
@@ -28,16 +36,32 @@
       </div>
     </div>
   </nav>
-  <main class="container my-4">
-    <h1 class="h3 mb-1">Gestion des stagiaires et des notes</h1>
-    <p class="text-muted mb-4">Choisissez une opération.</p>
-    <div class="row g-3">
+
+  <main class="container my-4 my-md-5">
+    <section class="hero-saas">
+      <span class="hero-badge">Module JavaScript · Projet n° 001</span>
+      <h1>Gestion des stagiaires et des notes</h1>
+      <p class="hero-desc">Enregistrez les stagiaires, suivez leurs évaluations et analysez les résultats du groupe en un clin d'œil.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="lister.html">Lister les stagiaires</a>
+        <a class="btn btn-outline-primary" href="ajouter.html">Ajouter un stagiaire</a>
+      </div>
+    </section>
+
+    <section class="mb-4">
+      <p class="section-label">Fonctions principales</p>
+      <div class="row g-3">
         <div class="col-12 col-md-6 col-lg-4">
           <a class="carte-lien" href="lister.html">
-            <div class="card carte-menu h-100 text-center">
+            <div class="card carte-menu h-100">
               <div class="card-body">
-                <div class="icone" aria-hidden="true">📋</div>
-                <h2 class="h5 mt-2">Lister</h2>
+                <div class="icone-badge icone-indigo" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+                    <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+                  </svg>
+                </div>
+                <h2 class="h5">Lister</h2>
                 <p class="text-muted mb-0">Afficher tous les stagiaires avec leur moyenne et l'effectif total.</p>
               </div>
             </div>
@@ -45,10 +69,15 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4">
           <a class="carte-lien" href="ajouter.html">
-            <div class="card carte-menu h-100 text-center">
+            <div class="card carte-menu h-100">
               <div class="card-body">
-                <div class="icone" aria-hidden="true">➕</div>
-                <h2 class="h5 mt-2">Ajouter</h2>
+                <div class="icone-badge icone-emerald" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/>
+                    <line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/>
+                  </svg>
+                </div>
+                <h2 class="h5">Ajouter</h2>
                 <p class="text-muted mb-0">Saisir et enregistrer un nouveau stagiaire avec ses notes.</p>
               </div>
             </div>
@@ -56,62 +85,93 @@
         </div>
         <div class="col-12 col-md-6 col-lg-4">
           <a class="carte-lien" href="statistiques.html">
-            <div class="card carte-menu h-100 text-center">
+            <div class="card carte-menu h-100">
               <div class="card-body">
-                <div class="icone" aria-hidden="true">📊</div>
-                <h2 class="h5 mt-2">Statistiques</h2>
-                <p class="text-muted mb-0">Moyenne générale, meilleure et plus faible moyenne, admis, taux de réussite.</p>
+                <div class="icone-badge icone-blue" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+                  </svg>
+                </div>
+                <h2 class="h5">Statistiques</h2>
+                <p class="text-muted mb-0">Moyenne générale, meilleure et plus faible moyenne, admis et taux de réussite.</p>
               </div>
             </div>
           </a>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+      </div>
+    </section>
+
+    <section>
+      <p class="section-label">Fonctions complémentaires</p>
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-3">
           <a class="carte-lien" href="rechercher.html">
-            <div class="card carte-menu h-100 text-center">
+            <div class="card carte-menu h-100">
               <div class="card-body">
-                <div class="icone" aria-hidden="true">🔎</div>
-                <h2 class="h5 mt-2">Rechercher</h2>
+                <div class="icone-badge icone-violet" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                </div>
+                <h2 class="h5">Rechercher</h2>
                 <p class="text-muted mb-0">Retrouver un stagiaire par code, nom ou prénom.</p>
               </div>
             </div>
           </a>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6 col-lg-3">
           <a class="carte-lien" href="details.html">
-            <div class="card carte-menu h-100 text-center">
+            <div class="card carte-menu h-100">
               <div class="card-body">
-                <div class="icone" aria-hidden="true">👤</div>
-                <h2 class="h5 mt-2">Détails</h2>
+                <div class="icone-badge icone-cyan" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                  </svg>
+                </div>
+                <h2 class="h5">Détails</h2>
                 <p class="text-muted mb-0">Fiche complète : notes, moyenne, décision, mention, min et max.</p>
               </div>
             </div>
           </a>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6 col-lg-3">
           <a class="carte-lien" href="modifier.html">
-            <div class="card carte-menu h-100 text-center">
+            <div class="card carte-menu h-100">
               <div class="card-body">
-                <div class="icone" aria-hidden="true">✏️</div>
-                <h2 class="h5 mt-2">Modifier</h2>
+                <div class="icone-badge icone-amber" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                  </svg>
+                </div>
+                <h2 class="h5">Modifier</h2>
                 <p class="text-muted mb-0">Modifier le nom, le prénom ou les notes d'un stagiaire.</p>
               </div>
             </div>
           </a>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6 col-lg-3">
           <a class="carte-lien" href="supprimer.html">
-            <div class="card carte-menu h-100 text-center">
+            <div class="card carte-menu h-100">
               <div class="card-body">
-                <div class="icone" aria-hidden="true">🗑️</div>
-                <h2 class="h5 mt-2">Supprimer</h2>
+                <div class="icone-badge icone-rose" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                </div>
+                <h2 class="h5">Supprimer</h2>
                 <p class="text-muted mb-0">Supprimer un stagiaire après confirmation.</p>
               </div>
             </div>
           </a>
         </div>
-    </div>
+      </div>
+    </section>
   </main>
-  <footer class="text-center text-muted py-3">Projet JavaScript n° 001 : Gestion des stagiaires et des notes</footer>
+
+  <footer class="text-center">Projet JavaScript n° 001 : Gestion des stagiaires et des notes</footer>
   <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

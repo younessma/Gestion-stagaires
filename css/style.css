@@ -1,42 +1,607 @@
-/* style.css : personnalisation de la présentation (en plus de Bootstrap 5) */
+/* ==========================================================================
+   style.css : Design system moderne (type Stripe / Linear / Vercel)
+   Compatible Bootstrap 5, mode clair / sombre automatique, sans dépendance externe.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. TOKENS (Variables CSS)
+   ========================================================================== */
 :root {
-  --couleur-principale: #1f4e9c;
-  --couleur-fond: #f3f6fb;
+  /* Couleurs principales */
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: rgba(79, 70, 229, 0.10);
+
+  /* Surfaces & fonds */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --nav-bg: rgba(255, 255, 255, 0.85);
+
+  /* Typographie */
+  --text: #0f172a;
+  --text-muted: #64748b;
+
+  /* Bordures */
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Sémantique */
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --success-text: #065f46;
+
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --warning-text: #92400e;
+
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --danger-text: #991b1b;
+
+  --info: #2563eb;
+  --info-soft: #eff6ff;
+  --info-text: #1e40af;
+
+  /* Rayons & ombres */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.10), 0 4px 10px rgba(15, 23, 42, 0.04);
+
+  /* Transitions */
+  --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ==========================================================================
+   2. DARK MODE (automatique selon les préférences système)
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --primary-soft: rgba(99, 102, 241, 0.16);
+
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-subtle: #1e293b;
+    --nav-bg: rgba(17, 24, 39, 0.85);
+
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+
+    --border: #1e293b;
+    --border-strong: #334155;
+
+    --success: #10b981;
+    --success-soft: rgba(16, 185, 129, 0.12);
+    --success-text: #6ee7b7;
+
+    --warning: #f59e0b;
+    --warning-soft: rgba(245, 158, 11, 0.12);
+    --warning-text: #fcd34d;
+
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.12);
+    --danger-text: #fca5a5;
+
+    --info: #3b82f6;
+    --info-soft: rgba(59, 130, 246, 0.12);
+    --info-text: #93c5fd;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 14px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  .navbar-toggler-icon {
+    filter: invert(1) brightness(1.4);
+  }
+
+  .table {
+    --bs-table-color: var(--text);
+    --bs-table-bg: var(--surface);
+    --bs-table-striped-color: var(--text);
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.02);
+    --bs-table-hover-color: var(--text);
+    --bs-table-hover-bg: rgba(99, 102, 241, 0.08);
+    --bs-table-border-color: var(--border);
+  }
+}
+
+/* ==========================================================================
+   3. BASE & TYPOGRAPHIE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--couleur-fond);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-main { flex: 1; }
-
-.navbar { background-color: var(--couleur-principale); }
-.navbar .nav-link.active { font-weight: 600; text-decoration: underline; }
-
-h1 { color: var(--couleur-principale); }
-
-.carte-menu, .carte-stat {
-  border: none;
-  border-radius: 14px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+.container {
+  max-width: 1100px;
 }
-.carte-menu:hover, .carte-stat:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-}
-.carte-menu .icone { font-size: 2.2rem; }
 
-a.carte-lien { text-decoration: none; color: inherit; }
+main {
+  flex: 1;
+  animation: pageFadeIn 220ms ease-out both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main,
+  .carte-menu,
+  .carte-stat,
+  .btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+h1, h2, h3, .h1, .h2, .h3, .h5 {
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Chiffres tabulaires pour notes, moyennes et compteurs */
+.table td,
+.table th,
+.carte-stat .fs-3,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Anneau de focus accessible */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* En-tête des pages secondaires */
+.page-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header h1 {
+  font-size: 1.65rem;
+  margin-bottom: 4px;
+}
+
+.page-header p {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   4. NAVBAR (effet verre, collée en haut, bordure fine)
+   ========================================================================== */
+.navbar-saas {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+
+.navbar-saas .navbar-brand {
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.navbar-saas .navbar-brand:hover {
+  color: var(--primary);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.navbar-saas .nav-link {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.navbar-saas .nav-link:hover {
+  color: var(--text);
+  background-color: var(--surface-subtle);
+}
+
+.navbar-saas .nav-link.active {
+  color: var(--primary);
+  background-color: var(--primary-soft);
+  font-weight: 600;
+}
+
+.navbar-saas .navbar-toggler {
+  border-color: var(--border-strong);
+  padding: 4px 8px;
+}
+
+/* ==========================================================================
+   5. HERO (page d'accueil)
+   ========================================================================== */
+.hero-saas {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-sm);
+  background-image: radial-gradient(circle at top right, var(--primary-soft), transparent 55%);
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  background-color: var(--primary-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.hero-saas h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.hero-saas .hero-desc {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 620px;
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   6. BOUTONS
+   ========================================================================== */
+.btn {
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  transition: background-color var(--transition), border-color var(--transition),
+              color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #ffffff;
+}
+
+.btn-outline-primary {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus-visible {
+  color: var(--primary);
+  background-color: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+/* ==========================================================================
+   7. CARTES (Menu et Statistiques)
+   ========================================================================== */
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+}
+
+.carte-menu {
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.carte-menu .card-body {
+  padding: 24px;
+}
+
+a.carte-lien {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+a.carte-lien:hover .carte-menu,
+a.carte-lien:focus-visible .carte-menu {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.carte-menu h2 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.carte-menu p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Pastille d'icône dans les cartes du menu */
+.icone-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.icone-indigo { background-color: rgba(79, 70, 229, 0.12); color: #4f46e5; }
+.icone-emerald { background-color: rgba(5, 150, 105, 0.12); color: #059669; }
+.icone-blue { background-color: rgba(37, 99, 235, 0.12); color: #2563eb; }
+.icone-violet { background-color: rgba(124, 58, 237, 0.12); color: #7c3aed; }
+.icone-cyan { background-color: rgba(8, 145, 178, 0.12); color: #0891b2; }
+.icone-amber { background-color: rgba(217, 119, 6, 0.12); color: #d97706; }
+.icone-rose { background-color: rgba(225, 29, 72, 0.12); color: #e11d48; }
+
+/* Cartes statistiques */
+.carte-stat {
+  border-top: 3px solid var(--primary);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.carte-stat:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.carte-stat .card-body {
+  padding: 20px 24px;
+  text-align: left !important;
+}
+
+.carte-stat .small {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.carte-stat .fs-3 {
+  font-size: 1.85rem !important;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Accent coloré distinct par indicateur */
+#resultat .row > div:nth-child(1) .carte-stat { border-top-color: #4f46e5; }
+#resultat .row > div:nth-child(2) .carte-stat { border-top-color: #2563eb; }
+#resultat .row > div:nth-child(3) .carte-stat { border-top-color: #059669; }
+#resultat .row > div:nth-child(4) .carte-stat { border-top-color: #d97706; }
+#resultat .row > div:nth-child(5) .carte-stat { border-top-color: #7c3aed; }
+#resultat .row > div:nth-child(6) .carte-stat { border-top-color: #0891b2; }
+
+/* ==========================================================================
+   8. TABLEAUX & FICHES
+   ========================================================================== */
+.table-responsive {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.table {
+  margin-bottom: 0;
+  color: var(--text);
+  border-color: var(--border);
+}
 
 .table thead th {
-  background-color: var(--couleur-principale);
-  color: #fff;
+  background-color: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
   white-space: nowrap;
 }
-.fiche th { width: 40%; background-color: #e9eef7; }
 
-footer { font-size: 0.85rem; }
+.table tbody td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-size: 0.925rem;
+}
+
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--primary-soft);
+}
+
+/* Colonne numérique (Moyenne) alignée à droite */
+.table:not(.fiche) thead th:last-child,
+.table:not(.fiche) tbody td:last-child {
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Fiche détaillée (tableau clé / valeur à deux colonnes) */
+.fiche th {
+  width: 38%;
+  background-color: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-color: var(--border);
+}
+
+.fiche td {
+  padding: 12px 16px;
+  font-weight: 500;
+  border-color: var(--border);
+}
+
+/* ==========================================================================
+   9. ALERTES (#messages)
+   ========================================================================== */
+.alert {
+  border: 1px solid transparent;
+  border-left-width: 4px;
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-size: 0.925rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+
+.alert-success {
+  background-color: var(--success-soft);
+  border-color: var(--border);
+  border-left-color: var(--success);
+  color: var(--success-text);
+}
+
+.alert-warning {
+  background-color: var(--warning-soft);
+  border-color: var(--border);
+  border-left-color: var(--warning);
+  color: var(--warning-text);
+}
+
+.alert-danger {
+  background-color: var(--danger-soft);
+  border-color: var(--border);
+  border-left-color: var(--danger);
+  color: var(--danger-text);
+}
+
+.alert-info {
+  background-color: var(--info-soft);
+  border-color: var(--border);
+  border-left-color: var(--info);
+  color: var(--info-text);
+}
+
+/* ==========================================================================
+   10. PIED DE PAGE
+   ========================================================================== */
+footer {
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.825rem;
+  margin-top: 48px;
+  padding: 20px 16px !important;
+}
+
+/* ==========================================================================
+   11. RESPONSIVE (360px / 768px / 1280px)
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  .hero-saas {
+    padding: 24px 20px;
+  }
+
+  .hero-saas h1 {
+    font-size: 1.5rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .carte-menu .card-body {
+    padding: 20px;
+  }
+
+  .fiche th {
+    width: 45%;
+  }
+}

@@ -8,14 +8,22 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark">
+  <nav class="navbar navbar-expand-lg navbar-light navbar-saas">
     <div class="container">
-      <a class="navbar-brand" href="index.html">Gestion des stagiaires</a>
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </span>
+        <span>Gestion des stagiaires</span>
+      </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav" aria-controls="menuNav" aria-expanded="false" aria-label="Afficher le menu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="menuNav">
-        <ul class="navbar-nav ms-auto">
+        <ul class="navbar-nav ms-auto gap-lg-1 mt-2 mt-lg-0">
           <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
           <li class="nav-item"><a class="nav-link active" aria-current="page" href="lister.html">Lister</a></li>
           <li class="nav-item"><a class="nav-link" href="ajouter.html">Ajouter</a></li>
@@ -28,8 +36,11 @@
       </div>
     </div>
   </nav>
-  <main class="container my-4">
-    <h1 class="h3 mb-3">Lister les stagiaires</h1>
+  <main class="container my-4 my-md-5">
+    <div class="page-header">
+      <h1>Lister les stagiaires</h1>
+      <p class="text-muted">Vue d'ensemble des stagiaires enregistrés, de leur moyenne et de l'effectif.</p>
+    </div>
     <div id="messages"></div>
     <div id="resultat"></div>
     <div class="mt-4 d-flex flex-wrap gap-2">
@@ -37,7 +48,7 @@
       <a class="btn btn-primary" href="index.html">Retour au menu</a>
     </div>
   </main>
-  <footer class="text-center text-muted py-3">Projet JavaScript n° 001 : Gestion des stagiaires et des notes</footer>
+  <footer class="text-center">Projet JavaScript n° 001 : Gestion des stagiaires et des notes</footer>
   <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="js/commun.js"></script>
   <script src="js/lister.js"></script>
